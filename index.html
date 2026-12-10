@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="SACODER — SYED ADIL S">
+  <title>Interactive Particle Background</title>
+  <meta name="description"
+    content="A full-screen interactive particle background built with HTML, CSS and JavaScript on canvas.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main class="hero">
+    <h1 class="brand">SACODER</h1>
+    <p class="author-badge"><span class="dot" aria-hidden="true"></span><span class="role">Author</span><span
+        class="divider" aria-hidden="true"></span><strong class="full-name">SYED ADIL S</strong></p>
+    <p class="tagline">Make your site alive</p>
+    <p class="hint">Move your mouse or finger across the screen. Click to switch between repel and attract.</p>
+  </main>
+
+  <details class="panel" open>
+    <summary>Customize particles</summary>
+    <div class="body">
+      <div class="row"><label for="count">Particle count</label><input id="count" type="range" min="30" max="250"
+          value="120"><output></output></div>
+      <div class="row"><label for="size">Particle size</label><input id="size" type="range" min="1" max="6" step="0.5"
+          value="2"><output></output></div>
+      <div class="row"><label for="radius">Mouse radius</label><input id="radius" type="range" min="40" max="300"
+          value="120"><output></output></div>
+      <div class="row"><label for="speed">Speed</label><input id="speed" type="range" min="0.2" max="3" step="0.1"
+          value="1.2"><output></output></div>
+      <div class="row"><label for="link">Link distance</label><input id="link" type="range" min="50" max="240"
+          value="130"><output></output></div>
+      <div class="row"><label for="glow">Glow</label><input id="glow" type="range" min="0" max="20"
+          value="8"><output></output></div>
+      <div class="row"><label for="lineAlpha">Line opacity</label><input id="lineAlpha" type="range" min="0.1" max="1"
+          step="0.1" value="0.5"><output></output></div>
+      <div class="row"><label for="lineWidth">Line width</label><input id="lineWidth" type="range" min="0.5" max="3"
+          step="0.5" value="1"><output></output></div>
+
+      <div class="seg shapes" role="group" aria-label="Particle shape">
+        <button data-shape="circle" aria-pressed="true">Circle</button>
+        <button data-shape="diamond" aria-pressed="false">Diamond</button>
+        <button data-shape="star" aria-pressed="false">Star</button>
+        <button data-shape="triangle" aria-pressed="false">Triangle</button>
+        <button data-shape="hexagon" aria-pressed="false">Hexagon</button>
+        <button data-shape="ring" aria-pressed="false">Ring</button>
+      </div>
+
+      <div class="seg" role="group" aria-label="Connection mode">
+        <button data-mode="lines" aria-pressed="true">Lines</button>
+        <button data-mode="triangles" aria-pressed="false">Triangles</button>
+        <button data-mode="dots" aria-pressed="false">Dots</button>
+      </div>
+
+      <div class="seg" role="group" aria-label="Flow direction">
+        <button data-flow="float" aria-pressed="true">Float</button>
+        <button data-flow="rise" aria-pressed="false">Rise</button>
+        <button data-flow="fall" aria-pressed="false">Fall</button>
+      </div>
+
+      <div class="toggles">
+        <button class="toggle" id="force" aria-pressed="false">Mouse: repel</button>
+        <button class="toggle" id="trails" aria-pressed="false">Trails: off</button>
+        <button class="toggle" id="ring" aria-pressed="true">Cursor ring: on</button>
+        <button class="toggle" id="hide-text" aria-pressed="false">Hero text: on</button>
+      </div>
+
+      <div class="swatches-row">
+        <div class="swatches" role="group" aria-label="Particle color theme">
+          <button data-theme="aurora" aria-pressed="true" aria-label="Aurora theme" title="Aurora"
+            style="background:linear-gradient(135deg,#ff8a3d,#a770ff,#35d4ff)"></button>
+          <button data-theme="cyber" aria-pressed="false" aria-label="Cyberpunk theme" title="Cyberpunk"
+            style="background:linear-gradient(135deg,#ff2a85,#9d4edd,#00f5d4)"></button>
+          <button data-theme="emerald" aria-pressed="false" aria-label="Emerald theme" title="Emerald"
+            style="background:linear-gradient(135deg,#a3e635,#10b981,#38bdf8)"></button>
+          <button data-theme="ember" aria-pressed="false" aria-label="Ember theme" title="Ember"
+            style="background:linear-gradient(135deg,#fde047,#f97316,#f43f5e)"></button>
+          <button data-theme="mono" aria-pressed="false" aria-label="Monochrome theme" title="Monochrome"
+            style="background:linear-gradient(135deg,#94a3b8,#e2e8f0,#ffffff)"></button>
+          <label class="color-pick" title="Custom color">
+            <input type="color" id="custom-color" value="#4f8cff" aria-label="Custom particle color">
+          </label>
+        </div>
+        <div class="bg-swatches" role="group" aria-label="Background theme">
+          <button data-bg="midnight" aria-pressed="true" aria-label="Midnight background" title="Midnight"
+            style="background:#0d1117"></button>
+          <button data-bg="black" aria-pressed="false" aria-label="Pitch black background" title="Pitch Black"
+            style="background:#000000"></button>
+          <button data-bg="navy" aria-pressed="false" aria-label="Deep navy background" title="Deep Navy"
+            style="background:#070d1f"></button>
+          <button data-bg="void" aria-pressed="false" aria-label="Void purple background" title="Void Purple"
+            style="background:#140b24"></button>
+        </div>
+      </div>
+
+      <div class="bg-images" role="group" aria-label="4K background wallpapers">
+        <button data-bg-img="none" aria-pressed="true" title="Solid color background">Solid</button>
+        <button data-bg-img="nebula" aria-pressed="false" aria-label="Nebula 4K wallpaper" title="Nebula 4K"
+          style="background-image:url('assets/bg-nebula.jpg')"></button>
+        <button data-bg-img="aurora" aria-pressed="false" aria-label="Aurora 4K wallpaper" title="Aurora 4K"
+          style="background-image:url('assets/bg-aurora.jpg')"></button>
+        <button data-bg-img="cyber" aria-pressed="false" aria-label="Cyber 4K wallpaper" title="Cyber 4K"
+          style="background-image:url('assets/bg-cyber.jpg')"></button>
+        <button data-bg-img="peaks" aria-pressed="false" aria-label="Peaks 4K wallpaper" title="Peaks 4K"
+          style="background-image:url('assets/bg-peaks.jpg')"></button>
+      </div>
+
+      <details class="sub-panel">
+        <summary>Edit hero text</summary>
+        <div class="text-fields">
+          <div class="field"><label for="brand-input">Title</label><input id="brand-input" type="text" maxlength="24"
+              value="SACODER"></div>
+          <div class="field"><label for="author-input">Author</label><input id="author-input" type="text" maxlength="32"
+              value="SYED ADIL S"></div>
+          <div class="field"><label for="tagline-input">Tagline</label><input id="tagline-input" type="text"
+              maxlength="48" value="Make your site alive"></div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="play" aria-pressed="false" title="Pause or resume (Space)">Pause</button>
+        <button id="reset" title="Reset defaults">Reset</button>
+        <button id="save" title="Save snapshot as PNG">Save PNG</button>
+        <button id="zen" aria-pressed="false" title="Toggle Zen mode (H)">Zen</button>
+      </div>
+    </div>
+  </details>
+
+  <button class="zen-exit" id="zen-exit" hidden aria-label="Show UI">Show UI (H)</button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
